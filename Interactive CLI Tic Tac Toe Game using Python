@@ -1,0 +1,55 @@
+# tic_tac_toe.py
+
+def print_board(board):
+    print("\n")
+    print(" | ".join(board[0:3]))
+    print("---------")
+    print(" | ".join(board[3:6]))
+    print("---------")
+    print(" | ".join(board[6:9]))
+    print("\n")
+
+def check_winner(board, player):
+    win_conditions = [
+        [0,1,2], [3,4,5], [6,7,8],  # rows
+        [0,3,6], [1,4,7], [2,5,8],  # cols
+        [0,4,8], [2,4,6]            # diagonals
+    ]
+    return any(all(board[i] == player for i in combo) for combo in win_conditions)
+
+def is_full(board):
+    return all(cell != " " for cell in board)
+
+def tic_tac_toe():
+    board = [" "] * 9
+    current_player = "X"
+    
+    while True:
+        print_board(board)
+        move = input(f"Player {current_player}, enter your move (1-9): ")
+        
+        if not move.isdigit() or int(move) not in range(1, 10):
+            print("❌ Invalid input. Choose a number from 1 to 9.")
+            continue
+
+        idx = int(move) - 1
+        if board[idx] != " ":
+            print("❌ Cell already taken. Choose another one.")
+            continue
+
+        board[idx] = current_player
+
+        if check_winner(board, current_player):
+            print_board(board)
+            print(f"🎉 Player {current_player} wins!")
+            break
+        elif is_full(board):
+            print_board(board)
+            print("🤝 It's a draw!")
+            break
+
+        current_player = "O" if current_player == "X" else "X"
+
+# Run the game
+if __name__ == "__main__":
+    tic_tac_toe()
